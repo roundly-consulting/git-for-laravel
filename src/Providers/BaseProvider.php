@@ -32,6 +32,7 @@ use RoundlyConsulting\Git\Dto\Credentials\Credentials;
 use RoundlyConsulting\Git\Dto\Credentials\GithubApp;
 use RoundlyConsulting\Git\Dto\Credentials\GithubAppToken;
 use RoundlyConsulting\Git\Dto\Credentials\OauthToken;
+use RoundlyConsulting\Git\Dto\Credentials\Password;
 use RoundlyConsulting\Git\Dto\DispatchedWorkflow;
 use RoundlyConsulting\Git\Dto\FeatureInfo;
 use RoundlyConsulting\Git\Dto\FileContent;
@@ -629,6 +630,11 @@ abstract class BaseProvider implements ListsWebhookEvents, Provider
 
         if ($credentials instanceof RefreshableCredentials) {
             return $credentials->accessToken();
+        }
+
+        // Its stored value is the {login, password} JSON; only the password authenticates.
+        if ($credentials instanceof Password) {
+            return $credentials->password();
         }
 
         return (string) $credentials->credentials?->getValue();

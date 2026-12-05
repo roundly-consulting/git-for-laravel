@@ -22,6 +22,7 @@ use RoundlyConsulting\Git\Dto\Contributor;
 use RoundlyConsulting\Git\Dto\Credentials\Credentials;
 use RoundlyConsulting\Git\Dto\Credentials\GithubApp;
 use RoundlyConsulting\Git\Dto\Credentials\GithubAppToken;
+use RoundlyConsulting\Git\Dto\Credentials\Password;
 use RoundlyConsulting\Git\Dto\DispatchedWorkflow;
 use RoundlyConsulting\Git\Dto\FeatureInfo;
 use RoundlyConsulting\Git\Dto\FileContent;
@@ -1389,6 +1390,7 @@ final class ProviderFake implements ListsWebhookEvents, Provider
         $secret = match (true) {
             $credentials instanceof GithubAppToken => 'ghs_fake',
             $credentials instanceof RefreshableCredentials => 'fake-refreshed',
+            $credentials instanceof Password => $credentials->password(),
             default => (string) $credentials->credentials?->getValue(),
         };
 

@@ -9,6 +9,7 @@ use RoundlyConsulting\Git\Dto\Commit;
 use RoundlyConsulting\Git\Dto\Credentials\GithubApp;
 use RoundlyConsulting\Git\Dto\Credentials\GithubAppToken;
 use RoundlyConsulting\Git\Dto\Credentials\OauthToken;
+use RoundlyConsulting\Git\Dto\Credentials\Password;
 use RoundlyConsulting\Git\Dto\Credentials\Token;
 use RoundlyConsulting\Git\Dto\Input\NewRepository;
 use RoundlyConsulting\Git\Dto\Input\NewWebhook;
@@ -257,6 +258,7 @@ it('puts the username in a fake clone url that the real driver would', function 
     'gitlab token' => [ProviderName::Gitlab, fn () => Token::from('t'), 'https://oauth2:t@fake/o/r.git'],
     'gitlab oauth' => [ProviderName::Gitlab, fn () => OauthToken::for('a', 'r', 'c', 's', 'https://token.test'), 'https://oauth2:fake-refreshed@fake/o/r.git'],
     'bitbucket token' => [ProviderName::Bitbucket, fn () => Token::from('t'), 'https://alice:t@fake/o/r.git'],
+    'bitbucket password' => [ProviderName::Bitbucket, fn () => Password::fromLoginAndPassword('alice', 'pw'), 'https://alice:pw@fake/o/r.git'],
 ]);
 
 it('keeps the empty password a real driver puts in a clone url', function (ProviderName $name, string $user) {

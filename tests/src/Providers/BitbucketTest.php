@@ -102,3 +102,10 @@ it('returns clone url with token auth', function () {
     expect(bitbucket()->cloneUrlForRepository('testing/ok', 'john', $credentials))
         ->toBe('https://john:myToken@bitbucket.org/testing/ok.git');
 });
+
+it('puts the password, not the credential blob, in a password clone url', function () {
+    $credentials = Password::fromLoginAndPassword('me', 'pw');
+
+    expect(bitbucket()->cloneUrlForRepository('testing/ok', 'me', $credentials))
+        ->toBe('https://me:pw@bitbucket.org/testing/ok.git');
+});
