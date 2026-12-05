@@ -15622,6 +15622,19 @@
                 ],
                 [
                     [
+                        "cloneUrlForRepository",
+                        "team/repo",
+                        "jane",
+                        {
+                            "Password": {
+                                "login": "jane",
+                                "password": "p@ss:w/rd"
+                            }
+                        }
+                    ]
+                ],
+                [
+                    [
                         "languages",
                         "team/repo"
                     ]
@@ -15643,6 +15656,9 @@
             "results": [
                 {
                     "result": "https://jane%20doe:app-pass@bitbucket.org/team/repo.git"
+                },
+                {
+                    "result": "https://jane:p%40ss%3Aw%2Frd@bitbucket.org/team/repo.git"
                 },
                 {
                     "error": {

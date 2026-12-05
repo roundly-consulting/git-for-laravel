@@ -456,6 +456,83 @@
         },
         {
             "provider": "github",
+            "type": "push",
+            "payload": {
+                "ref": "refs/heads/main",
+                "repository": {
+                    "id": 1296269,
+                    "full_name": "octocat/Hello-World",
+                    "name": "Hello-World",
+                    "default_branch": "main",
+                    "description": "demo",
+                    "owner": {
+                        "id": 1,
+                        "login": "octocat"
+                    },
+                    "created_at": 1296068472,
+                    "pushed_at": 1296068803
+                },
+                "pusher": {
+                    "name": "octocat",
+                    "email": "octocat@example.com"
+                },
+                "commits": [
+                    {
+                        "id": "abc123",
+                        "message": "Fix all the bugs",
+                        "url": "https://github.com/octocat/Hello-World/commit/abc123",
+                        "timestamp": "2011-04-14T16:00:49Z",
+                        "author": {
+                            "name": "Monalisa Octocat",
+                            "email": "support@github.com"
+                        }
+                    }
+                ]
+            },
+            "commits": [
+                {
+                    "provider": "github",
+                    "sha": "abc123",
+                    "message": "Fix all the bugs",
+                    "author": {
+                        "name": "Monalisa Octocat",
+                        "email": "support@github.com",
+                        "avatar": null
+                    },
+                    "url": "https://github.com/octocat/Hello-World/commit/abc123",
+                    "commitAt": "2011-04-14T16:00:49+00:00"
+                }
+            ],
+            "pullRequest": null,
+            "repository": {
+                "provider": "github",
+                "id": "1296269",
+                "path": "octocat/Hello-World",
+                "name": "Hello-World",
+                "description": "demo",
+                "defaultBranch": "main",
+                "owner": {
+                    "id": "1",
+                    "name": "octocat",
+                    "avatar": null
+                },
+                "createdAt": "2011-01-26T19:01:12+00:00",
+                "lastActivityAt": "2011-01-26T19:06:43+00:00",
+                "private": null,
+                "language": null,
+                "webUrl": null
+            },
+            "ref": "refs/heads/main",
+            "pusher": {
+                "name": "octocat",
+                "email": "octocat@example.com",
+                "avatar": null
+            },
+            "isPush": true,
+            "isPullRequest": false
+        },
+        {
+            "provider": "github",
             "type": "pull_request",
             "payload": {
                 "action": "opened",

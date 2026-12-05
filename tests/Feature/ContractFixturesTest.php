@@ -989,7 +989,7 @@ function gitContractBitbucketScenarios(): array
                 ['body' => ['values' => [['uuid' => '{a}', 'url' => 'https://example.com/h', 'events' => ['pullrequest:updated', 'pullrequest:created', 'pullrequest:rejected', 'pullrequest:fulfilled']]]]],
             ]],
         ['name' => 'bitbucket clone url', 'provider' => 'bitbucket',
-            'calls' => [[['cloneUrlForRepository', 'team/repo', 'jane doe', ['Token' => 'app-pass']]], [['languages', 'team/repo']], [['batch'], ['languages', ['team/repo']]]]],
+            'calls' => [[['cloneUrlForRepository', 'team/repo', 'jane doe', ['Token' => 'app-pass']]], [['cloneUrlForRepository', 'team/repo', 'jane', ['Password' => ['login' => 'jane', 'password' => 'p@ss:w/rd']]]], [['languages', 'team/repo']], [['batch'], ['languages', ['team/repo']]]]],
     ];
 }
 
@@ -1067,7 +1067,7 @@ function gitContractWebhooks(): array
 
     $mapping = [];
     $types = [
-        'github' => ['push' => 'push', 'pull_request' => 'pull_request'],
+        'github' => ['push' => 'push', 'push_numeric' => 'push', 'pull_request' => 'pull_request'],
         'gitlab' => ['issue' => 'Issue Hook', 'merge_request_opened' => 'Merge Request Hook', 'merge_request' => 'Merge Request Hook', 'note_issue' => 'Note Hook', 'note_merge_request' => 'Note Hook', 'pipeline' => 'Pipeline Hook', 'push_branch' => 'Push Hook', 'push' => 'Push Hook', 'tag_push' => 'Tag Push Hook'],
         'bitbucket' => ['pull_request' => 'pullrequest:created', 'push' => 'repo:push'],
     ];
