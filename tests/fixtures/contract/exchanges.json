@@ -2227,6 +2227,9 @@
                             }
                         }
                     ]
+                },
+                {
+                    "body": []
                 }
             ],
             "requests": [
@@ -2269,10 +2272,32 @@
             ],
             "results": [
                 {
-                    "error": {
-                        "kind": "request",
-                        "status": 404
-                    }
+                    "result": [
+                        {
+                            "provider": "github",
+                            "sha": "6dcb09b5b57875f334f61aebed695e2e4193db5e",
+                            "message": "Fix all the bugs",
+                            "author": {
+                                "name": "Monalisa Octocat",
+                                "email": "support@github.com",
+                                "avatar": "https://github.com/images/error/octocat_happy.gif"
+                            },
+                            "url": "https://github.com/octocat/Hello-World/commit/6dcb09b5b57875f334f61aebed695e2e4193db5e",
+                            "commitAt": "2011-04-14T16:00:49+00:00"
+                        },
+                        {
+                            "provider": "github",
+                            "sha": "dddddddddddddddddddddddddddddddddddddddd",
+                            "message": "Two",
+                            "author": {
+                                "name": "B",
+                                "email": "b@example.com",
+                                "avatar": null
+                            },
+                            "url": null,
+                            "commitAt": "2020-01-01T00:00:00-05:00"
+                        }
+                    ]
                 }
             ]
         },
@@ -6223,6 +6248,9 @@
                     ]
                 },
                 {
+                    "body": []
+                },
+                {
                     "body": [
                         {
                             "id": 10,
@@ -6244,6 +6272,9 @@
                             "side": "LEFT"
                         }
                     ]
+                },
+                {
+                    "body": []
                 },
                 {
                     "body": []
@@ -6303,6 +6334,18 @@
                 },
                 {
                     "method": "GET",
+                    "url": "https://api.github.com/repos/o/r/pulls/7/comments?page=2&per_page=1",
+                    "headers": {
+                        "Accept": "application/json",
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer test-token",
+                        "User-Agent": "GitContract/1.0",
+                        "X-GitHub-Api-Version": "2022-11-28"
+                    },
+                    "body": ""
+                },
+                {
+                    "method": "GET",
                     "url": "https://api.github.com/repos/o/r/pulls/7/reviews?page=1&per_page=100",
                     "headers": {
                         "Accept": "application/json",
@@ -6351,37 +6394,44 @@
                                 "author": null,
                                 "url": null,
                                 "submittedAt": null
-                            },
+                            }
+                        ],
+                        "comments": [
                             {
                                 "provider": "github",
                                 "id": "10",
-                                "state": "",
                                 "body": "nit",
+                                "path": "a.php",
+                                "line": 3,
+                                "side": "right",
                                 "author": {
                                     "name": "x",
                                     "email": "",
                                     "avatar": null
                                 },
                                 "url": null,
-                                "submittedAt": null
+                                "createdAt": "2024-01-01T00:00:00+00:00",
+                                "reviewId": "1"
                             },
                             {
                                 "provider": "github",
                                 "id": "11",
-                                "state": "",
                                 "body": "old",
+                                "path": "b.php",
+                                "line": null,
+                                "side": "left",
                                 "author": null,
                                 "url": null,
-                                "submittedAt": null
+                                "createdAt": null,
+                                "reviewId": null
                             }
-                        ],
-                        "comments": []
+                        ]
                     }
                 },
                 {
-                    "error": {
-                        "kind": "request",
-                        "status": 404
+                    "result": {
+                        "reviews": [],
+                        "comments": []
                     }
                 }
             ]

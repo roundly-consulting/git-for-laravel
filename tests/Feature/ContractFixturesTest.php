@@ -509,6 +509,7 @@ function gitContractGithubScenarios(): array
             'responses' => [
                 ['body' => [snapshotData('github/commit')], 'headers' => $link('https://api.github.com/repos/o/r/commits?page=2')],
                 ['body' => [['sha' => $sha, 'commit' => ['message' => 'Two', 'author' => ['name' => 'B', 'email' => 'b@example.com', 'date' => '2020-01-01T00:00:00-05:00']]]]],
+                ['body' => []],
             ]],
         ['name' => 'commit', 'provider' => 'github', 'credentials' => $token,
             'calls' => [[['commit', 'o/r', 'abc123']], [['repo', 'o/r'], ['commit', 'a b']]],
@@ -653,8 +654,9 @@ function gitContractGithubScenarios(): array
             'responses' => [
                 ['body' => [['id' => 1, 'state' => 'COMMENTED', 'body' => 'a', 'user' => ['login' => 'x'], 'submitted_at' => '2024-01-01T00:00:00Z']], 'headers' => $link('https://api.github.com/repos/o/r/pulls/7/reviews?page=2')],
                 ['body' => [['id' => 2, 'state' => 'APPROVED', 'body' => null, 'submitted_at' => null]]],
+                ['body' => []],
                 ['body' => [['id' => 10, 'body' => 'nit', 'path' => 'a.php', 'line' => 3, 'side' => 'RIGHT', 'pull_request_review_id' => 1, 'user' => ['login' => 'x'], 'created_at' => '2024-01-01T00:00:00Z'], ['id' => 11, 'body' => 'old', 'path' => 'b.php', 'line' => null, 'side' => 'LEFT']]],
-                ['body' => []], ['body' => []],
+                ['body' => []], ['body' => []], ['body' => []],
             ]],
         ['name' => 'merge and comment', 'provider' => 'github', 'credentials' => $token,
             'calls' => [
@@ -1180,6 +1182,8 @@ function gitContractSupport(): array
         ['RateLimit-Limit' => '10', 'RateLimit-Remaining' => '20', 'RateLimit-Reset' => 'soon'],
         ['Retry-After' => '5'],
     ] as $headers) {
+        // A fresh factory per case: Http::fake() stubs accumulate, and the first '*' would win.
+        Http::swap(new HttpFactory(app('events')));
         Http::fake(['*' => Http::response('', 200, $headers)]);
         $status = RateLimitStatusParser::fromResponse(Http::get('https://example.com'));
         $statuses[] = ['headers' => $headers, 'status' => $status?->toArray()];

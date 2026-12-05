@@ -730,10 +730,10 @@
                 "RateLimit-Remaining": "10"
             },
             "status": {
-                "limit": 5000,
-                "remaining": 4999,
-                "used": 1,
-                "resetAt": "2024-06-01T12:00:00+00:00"
+                "limit": 60,
+                "remaining": 10,
+                "used": 50,
+                "resetAt": null
             }
         },
         {
@@ -741,10 +741,10 @@
                 "X-RateLimit-Remaining": "3"
             },
             "status": {
-                "limit": 5000,
-                "remaining": 4999,
-                "used": 1,
-                "resetAt": "2024-06-01T12:00:00+00:00"
+                "limit": 0,
+                "remaining": 3,
+                "used": 0,
+                "resetAt": null
             }
         },
         {
@@ -754,22 +754,17 @@
                 "RateLimit-Reset": "soon"
             },
             "status": {
-                "limit": 5000,
-                "remaining": 4999,
-                "used": 1,
-                "resetAt": "2024-06-01T12:00:00+00:00"
+                "limit": 10,
+                "remaining": 20,
+                "used": 0,
+                "resetAt": "1970-01-01T00:00:00+00:00"
             }
         },
         {
             "headers": {
                 "Retry-After": "5"
             },
-            "status": {
-                "limit": 5000,
-                "remaining": 4999,
-                "used": 1,
-                "resetAt": "2024-06-01T12:00:00+00:00"
-            }
+            "status": null
         }
     ],
     "providers": {
