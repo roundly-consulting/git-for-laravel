@@ -217,6 +217,22 @@ it('reads a file over 1 MB through its blob, rather than answering it empty', fu
         ->and($file->path)->toBe('deps/sqlite/sqlite3.c');
 });
 
+it('refuses an unreadable blob rather than answering the file empty', function (array $blob) {
+    $sha = '9a2b0f2d3c4e5f60718293a4b5c6d7e8f9012345';
+    Http::fake([
+        '*/repos/o/r/contents/big.bin*' => Http::response([
+            'type' => 'file', 'encoding' => 'none', 'size' => 5, 'path' => 'big.bin', 'content' => '', 'sha' => $sha,
+        ]),
+        "*/repos/o/r/git/blobs/{$sha}" => Http::response(['sha' => $sha, ...$blob]),
+    ]);
+
+    expect(fn () => github()->contents('o/r', 'big.bin'))
+        ->toThrow(UnexpectedValueException::class, "GitHub did not answer readable content for blob [{$sha}].");
+})->with([
+    'invalid base64' => [['encoding' => 'base64', 'content' => 'not base64!']],
+    'no content' => [['encoding' => 'base64']],
+]);
+
 it('refuses a directory path with an exception that names it', function () {
     Http::fake(['*/repos/o/r/contents/docs*' => Http::response([
         ['type' => 'file', 'name' => 'intro.md', 'path' => 'docs/intro.md', 'sha' => 'a1', 'size' => 10],

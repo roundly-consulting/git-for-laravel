@@ -489,11 +489,20 @@ class Github extends BaseProvider
         }
 
         $blob = $this->get($this->repos($path).'/git/blobs/'.$this->refSegments('blob sha', $file->sha))->json();
-        $content = (string) ($blob['content'] ?? '');
+        // A missing or unreadable body is an error, never '': a caller writing that back with
+        // the real sha would empty the file.
+        $unreadable = new UnexpectedValueException("GitHub did not answer readable content for blob [{$file->sha}].");
+        $content = is_array($blob) && is_string($blob['content'] ?? null) ? $blob['content'] : throw $unreadable;
+        if (($blob['encoding'] ?? 'base64') === 'base64') {
+            $content = base64_decode($content, true);
+            if ($content === false) {
+                throw $unreadable;
+            }
+        }
 
         return new FileContent(
             path: $file->path,
-            content: ($blob['encoding'] ?? 'base64') === 'base64' ? (string) base64_decode($content, true) : $content,
+            content: $content,
             sha: $file->sha,
             size: $file->size,
             url: $file->url,
