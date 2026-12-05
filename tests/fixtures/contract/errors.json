@@ -1,0 +1,438 @@
+{
+    "errors": [
+        {
+            "case": "NewBranch empty name",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Branch name must not be empty."
+            }
+        },
+        {
+            "case": "NewBranch empty base",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Base ref must not be empty."
+            }
+        },
+        {
+            "case": "NewComment empty body",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Comment body must not be empty."
+            }
+        },
+        {
+            "case": "NewFile empty path",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "File path must not be empty."
+            }
+        },
+        {
+            "case": "NewFile empty message",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Commit message must not be empty."
+            }
+        },
+        {
+            "case": "NewFile empty branch",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Branch must not be empty."
+            }
+        },
+        {
+            "case": "NewPullRequest empty title",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Pull request title must not be empty."
+            }
+        },
+        {
+            "case": "NewPullRequest empty head",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Pull request head ref must not be empty."
+            }
+        },
+        {
+            "case": "NewPullRequest empty base",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Pull request base ref must not be empty."
+            }
+        },
+        {
+            "case": "NewRelease empty tag",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Release tag name must not be empty."
+            }
+        },
+        {
+            "case": "NewRepository empty name",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Repository name must not be empty."
+            }
+        },
+        {
+            "case": "NewRepository bad template",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Repository template [just-a-name] must be a \"owner/repo\" selector."
+            }
+        },
+        {
+            "case": "NewRepository template with three parts",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Repository template [a/b/c] must be a \"owner/repo\" selector."
+            }
+        },
+        {
+            "case": "NewRepository default branch without commit",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "A default branch requires an initial commit — set autoInit or template."
+            }
+        },
+        {
+            "case": "NewReview comment without body",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "A review that is not an approval must have a body."
+            }
+        },
+        {
+            "case": "NewReviewComment empty path",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Review comment path must not be empty."
+            }
+        },
+        {
+            "case": "NewReviewComment empty body",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Review comment body must not be empty."
+            }
+        },
+        {
+            "case": "NewReviewComment line 0",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Review comment line must be 1 or greater."
+            }
+        },
+        {
+            "case": "NewReviewComment start line 0",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Review comment start line must be 1 or greater."
+            }
+        },
+        {
+            "case": "NewReviewComment start after line",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Review comment start line must come before its line."
+            }
+        },
+        {
+            "case": "NewTag empty name",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Tag name must not be empty."
+            }
+        },
+        {
+            "case": "NewTag empty ref",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Tag ref must not be empty."
+            }
+        },
+        {
+            "case": "NewWebhook empty url",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Webhook url must not be empty."
+            }
+        },
+        {
+            "case": "NewWebhook no events",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Webhook must subscribe to at least one event."
+            }
+        },
+        {
+            "case": "NewWorkflowDispatch bad workflow",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[build] is not a valid workflow."
+            }
+        },
+        {
+            "case": "NewWorkflowDispatch bad ref",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a b] is not a valid workflow ref."
+            }
+        },
+        {
+            "case": "NewWorkflowDispatch positional input",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Workflow inputs are keyed by input name; got the positional key [0]."
+            }
+        },
+        {
+            "case": "NewWorkflowDispatch non-scalar input",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Workflow input [x] must be a string, number or boolean."
+            }
+        },
+        {
+            "case": "NewWorkflowDispatch null input",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Workflow input [x] must be a string, number or boolean."
+            }
+        },
+        {
+            "case": "UpdatedFile empty sha",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "File sha must not be empty."
+            }
+        },
+        {
+            "case": "UpdatedFile empty path",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "File path must not be empty."
+            }
+        },
+        {
+            "case": "GithubApp non-numeric app id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub App app id must be numeric; received [abc]."
+            }
+        },
+        {
+            "case": "GithubAppToken non-numeric installation id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub App installation id must be numeric; received [x2]."
+            }
+        },
+        {
+            "case": "GithubAppToken empty app id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub App app id must be numeric; received []."
+            }
+        },
+        {
+            "case": "InstallationTokenScope non-numeric repository id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub repository id must be numeric; received [web]. Use the `repositories` selector for a name, or the numeric id for `repositoryIds`."
+            }
+        },
+        {
+            "case": "GithubAppJwt unreadable key",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Invalid GitHub App private key: The supplied private key could not be read."
+            }
+        },
+        {
+            "case": "OauthToken without client id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [github] has no OAuth client_id configured. Set [git.providers.github.oauth.client_id], or pass the value explicitly to OauthToken::for()."
+            }
+        },
+        {
+            "case": "githubApp without app id",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [github] has no GitHub App id configured. Set [git.providers.github.app.id]."
+            }
+        },
+        {
+            "case": "FeatureNotSupported for",
+            "error": {
+                "kind": "feature_not_supported",
+                "message": "Feature [compare] is not supported by provider [Bitbucket]."
+            }
+        },
+        {
+            "case": "FeatureNotSupported commitFilters",
+            "error": {
+                "kind": "feature_not_supported",
+                "message": "Provider [Bitbucket] cannot filter commits by [since, until]; its commits endpoint only takes a branch and a path."
+            }
+        },
+        {
+            "case": "InvalidCredentials missing",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [GitHub] requires authentication for this operation. Provide a credential or set the provider token in config."
+            }
+        },
+        {
+            "case": "InvalidCredentials rejected",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [GitHub] rejected the credential (401): it is invalid, revoked, or expired."
+            }
+        },
+        {
+            "case": "InvalidCredentials refreshTokenRejected",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [gitlab.com] refused the refresh token (invalid_grant): it expired, was revoked, or was already used."
+            }
+        },
+        {
+            "case": "InvalidCredentials invalidKey default",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Invalid GitHub App private key: The supplied private key could not be read."
+            }
+        },
+        {
+            "case": "InvalidCredentials invalidKey reason",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Invalid GitHub App private key: signing failed."
+            }
+        },
+        {
+            "case": "InvalidCredentials installationUnavailable",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "GitHub App installation [22] cannot issue a token: gone."
+            }
+        },
+        {
+            "case": "InvalidCredentials invalidRepositorySelector",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub repository id must be numeric; received [web]. Use the `repositories` selector for a name, or the numeric id for `repositoryIds`."
+            }
+        },
+        {
+            "case": "InvalidCredentials invalidAppIdentifier",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "A GitHub App app id must be numeric; received [x]."
+            }
+        },
+        {
+            "case": "InvalidCredentials unscopedInstallationToken",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "This installation token scope names no repository, which would mint a token for EVERY repository the installation can reach. Name the repositories, or pass no scope at all when a connection-wide token is genuinely intended."
+            }
+        },
+        {
+            "case": "InvalidCredentials missingPermission",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "The [GitHub] app is not permitted to create a repository. Grant it [administration: write] on the installation — an organization owner approves it — and try again."
+            }
+        },
+        {
+            "case": "InvalidCredentials wrongCredentialType",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "This [GitHub] operation requires [GithubAppToken] credentials, but [none] was supplied."
+            }
+        },
+        {
+            "case": "InvalidCredentials missingAppConfig",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [github] has no GitHub App slug configured. Set [git.providers.github.app.slug]."
+            }
+        },
+        {
+            "case": "InvalidCredentials missingOauthConfig",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Provider [gitlab] has no OAuth token_url configured. Set [git.providers.gitlab.oauth.token_url], or pass the value explicitly to OauthToken::for()."
+            }
+        },
+        {
+            "case": "InvalidCredentials unsupported",
+            "error": {
+                "kind": "invalid_credentials",
+                "message": "Authentication with [GithubApp] is not supported by provider [GitLab]. Supported authentication methods are [Token, OauthToken]."
+            }
+        },
+        {
+            "case": "OutOfScope notAFile",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[src] is a directory, not a file: contents() reads one file."
+            }
+        },
+        {
+            "case": "OutOfScope pullRequestNumber",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "Pull request numbers start at 1; got [-1]."
+            }
+        },
+        {
+            "case": "OutOfScope foreignRepository",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "The repository [g/p] belongs to GitLab, not to this GitHub provider."
+            }
+        },
+        {
+            "case": "RateLimitExceeded for",
+            "error": {
+                "kind": "rate_limit_exceeded",
+                "message": "Rate limit for provider [github] exceeded. Retry in 3 second(s)."
+            }
+        },
+        {
+            "case": "BatchRequest",
+            "error": {
+                "kind": "batch",
+                "message": "Batch request failed for keys: [o/a, o/b]."
+            }
+        },
+        {
+            "case": "derived webhook url while disabled",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Cannot derive the webhook URL: enable [git.webhooks.enabled] or pass an explicit $url."
+            }
+        },
+        {
+            "case": "derived webhook url without a configured secret",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "Cannot register the package's webhook route without a secret it can verify: set [git.providers.github.webhook_secret], or pass an explicit $url for a route you own."
+            }
+        },
+        {
+            "case": "derived webhook url with another secret",
+            "error": {
+                "kind": "invalid_argument",
+                "message": "The package's webhook route verifies deliveries against [git.providers.github.webhook_secret]: pass that secret (or none), or an explicit $url for a route you own."
+            }
+        }
+    ]
+}

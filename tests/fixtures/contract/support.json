@@ -1,0 +1,1118 @@
+{
+    "app_private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQCzD84A9/9swIJv\n6eTVW3sb6VomKDP2chzCW93NTcj7wxTcM5B1PRdTzjkMq70Oet/b5sfao3WvUVBu\nY71/UQnZXPZgN1GWOZ4gdWbE3SCMzTtb7DV2SgPGArLqB9ClWOetMRZGCOZeuwJO\ngNK1pI93jjRfHicnN0z55rjiG0DRlPYnIOMaO9qhn5coueM1z/aoBnan3cIgHDhb\nw/bm0kOTf0rS468HDRt90EJJHAjUJiu57JI9Wxh0tL4Aeb6SyelTsD8pwkDsaju1\nRfOasy9p05l3kmNa2Ii+Qe9USwYeeH6AxOsipicEp+OrKVHmnsRN30MuhWXLpZUQ\nxXpWFCDFAgMBAAECggEAU16k8iOFi+t378ZtUn906tJztDdctj58MGwYcbnpPXsf\nb8UcWdG3VkA6pLEjZaYFK3wgiiY4KYgJFFShCrG/DbKwTa0D8hdijcdLsZYpTRVT\nMWHhpHEin6NrDPbViN7Dg4pKzhHfvLSChu2I7aSwXaBatvyxixs+3k2zwCajP9C9\nfZktaC+NXikCr2dYtWh6aY9/8U/CWvukurU6+y6vTy4iUzq3mBxQrBxQopQasxoC\nz88I5GkVxp8N1UEL+FHVB1Vk2nsdC6JFdZvmsQmS7u0ClpA8EoQCRg+8m2foN3oG\nCng3MCA17EBm+NLupFYXrKSFvGuhVNROPVKo4+aTUwKBgQDa2pME+JciynEj3GN+\nPCudkE8Yq43QoYPEBZBVQx2L3xNObDj39g6v/TyomMRjnQjhO6k1MmiXe++oYWvn\nIkG6eY1Gbam0AR1arki6/magwXM9A7E+q8jv4yc8WfqMTyeZAzR1j8XcOUXc51FS\n9tcA7j9AChdQVmrZY0RBUolOmwKBgQDRdDk9jq5OoJt2sDicJeiooH+8HI53ZZGo\nL75WU1spWEPrtfhtK8y98c3wwiKNhnEViewFPqUdiPLjeSrEeLWcSDovNunWE1RJ\nTvYr1nNCYv5rWRaeSE+s6CAETWxC9oPWt1rTnIETpAUP6YB4ZHq/48uRjeLGQlyB\nYXHAESaUHwKBgQDU+R9ZFxD8qkSvwSiRD7zh+C0AtPGstYCkoUVzs3xtQQhoqKhH\npQtl9+mvp/p1dbvOc2CWhBeEUvdFxIhcxNlxvhfdEZqzsOH//NqKHkeA6MBb/9vc\nQQ+pYkQsVuOa5uyB2rySKvdA9/sknXZmZg+UuESU7T0C0RXpttAVQVydQQKBgQCS\nxLEzfF6SBCLL+VHBwSKVvtmjFBOUgJyfUM08Km7PuuTlL37j6PQwCVd4pGCX8SQe\npqW3Sx1iY8tnMEmSoM8JsubqnL0gYC0IrYb8UuozE7EZwbSCt0L1cza0LRh2l8zs\nUVEYxSsBe0Z8zu9R7X7CJbpIxTaqHGg71O9jWeFBmwKBgQCBgmgPa3f1ca++XzSQ\nhZ7ldravej7dnKvwS0cfjNRSjEZ5ZuIm9X377rh6N/pZEwnJRuSzi2eOdXRdgTU8\nXyJUNPyAPCnLvGtPrcWUJU9t0HRwXVNvW4iVsRJfrXD1WoDVZ9N8pdvR3IrwWe0x\nFzIMn8B42XluMuyJ3FiJecpNpg==\n-----END PRIVATE KEY-----\n",
+    "path_guard": [
+        {
+            "fn": "repository",
+            "args": [
+                "o/r"
+            ],
+            "result": "o/r"
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "group/sub/project"
+            ],
+            "result": "group/sub/project"
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o"
+            ],
+            "result": "o"
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "/o/r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[/o/r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o//r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o//r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/./r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/./r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/../r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/../r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/%2e%2e/r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/%2e%2e/r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/%252e%252e/r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/%252e%252e/r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/%25252525252e%25252525252e/r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/%25252525252e%25252525252e/r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r?x"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/r?x] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r#x"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/r#x] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o\\r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o\\r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r\u0000"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/r\u0000] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r x"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/r x] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r\tx"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/r\tx] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/..?x/r"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[o/..?x/r] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "o/r.git"
+            ],
+            "result": "o/r.git"
+        },
+        {
+            "fn": "repository",
+            "args": [
+                "ü/r"
+            ],
+            "result": "ü/r"
+        },
+        {
+            "fn": "repository",
+            "args": [
+                ""
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[] is not a repository path: expected slash-separated segments (owner/name) with no empty, '.' or '..' segment and no '?', '#', '\\' or whitespace."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a.txt"
+            ],
+            "result": "a.txt"
+        },
+        {
+            "fn": "file",
+            "args": [
+                "docs/read me.md"
+            ],
+            "result": "docs/read me.md"
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a/../b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a/../b] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a//b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a//b] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a\\b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a\\b] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a/%2e%2e/b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a/%2e%2e/b] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "dir/"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[dir/] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "."
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[.] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a?b#c"
+            ],
+            "result": "a?b#c"
+        },
+        {
+            "fn": "file",
+            "args": [
+                "a\u0000b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a\u0000b] is not a file path inside the repository: it must be non-empty, with no empty, '.' or '..' segment and no '\\' or NUL."
+            }
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "main"
+            ],
+            "result": "main"
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "feature/x"
+            ],
+            "result": "feature/x"
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "v1.0"
+            ],
+            "result": "v1.0"
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "a b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a b] is not a valid branch."
+            }
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "a?b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a?b] is not a valid branch."
+            }
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "a#b"
+            ],
+            "result": "a#b"
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "refs/heads/../x"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[refs/heads/../x] is not a valid branch."
+            }
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                "tab\t"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[tab\t] is not a valid branch."
+            }
+        },
+        {
+            "fn": "ref",
+            "args": [
+                "branch",
+                ""
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[] is not a valid branch."
+            }
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                "acme"
+            ],
+            "result": "acme"
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                "a/b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a/b] is not a valid organization."
+            }
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                "a%2Fb"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a%2Fb] is not a valid organization."
+            }
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                "a b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a b] is not a valid organization."
+            }
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                "a#b"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a#b] is not a valid organization."
+            }
+        },
+        {
+            "fn": "segment",
+            "args": [
+                "organization",
+                ".."
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[..] is not a valid organization."
+            }
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "build.yml"
+            ],
+            "result": "build.yml"
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "ci.yaml"
+            ],
+            "result": "ci.yaml"
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "1234"
+            ],
+            "result": "1234"
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "build"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[build] is not a valid workflow."
+            }
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "dir/build.yml"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[dir/build.yml] is not a valid workflow."
+            }
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "a%2Fb.yml"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[a%2Fb.yml] is not a valid workflow."
+            }
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "../x.yml"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[../x.yml] is not a valid workflow."
+            }
+        },
+        {
+            "fn": "workflow",
+            "args": [
+                "b uild.yml"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[b uild.yml] is not a valid workflow."
+            }
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                "12"
+            ],
+            "result": "12"
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                "0"
+            ],
+            "result": "0"
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                ""
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[] is not a valid workflow run id."
+            }
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                "1.5"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[1.5] is not a valid workflow run id."
+            }
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                "-1"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[-1] is not a valid workflow run id."
+            }
+        },
+        {
+            "fn": "numeric",
+            "args": [
+                "workflow run id",
+                "١٢"
+            ],
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[١٢] is not a valid workflow run id."
+            }
+        }
+    ],
+    "encode": [
+        {
+            "path": "o/r",
+            "encoded": "o/r"
+        },
+        {
+            "path": "a b/c+d",
+            "encoded": "a%20b/c%2Bd"
+        },
+        {
+            "path": "ü/ñ",
+            "encoded": "%C3%BC/%C3%B1"
+        },
+        {
+            "path": "a%2Fb/~x",
+            "encoded": "a%252Fb/~x"
+        },
+        {
+            "path": "!*'();:@&=+$,?#[]",
+            "encoded": "%21%2A%27%28%29%3B%3A%40%26%3D%2B%24%2C%3F%23%5B%5D"
+        }
+    ],
+    "webhook_ids": [
+        {
+            "provider": "github",
+            "id": "12",
+            "result": "12"
+        },
+        {
+            "provider": "gitlab",
+            "id": "x",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[x] is not a valid webhook id."
+            }
+        },
+        {
+            "provider": "bitbucket",
+            "id": "{11111111-2222-3333-4444-555555555555}",
+            "result": "{11111111-2222-3333-4444-555555555555}"
+        },
+        {
+            "provider": "bitbucket",
+            "id": "{11111111-2222-3333-4444-55555555555G}",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[{11111111-2222-3333-4444-55555555555G}] is not a valid webhook id."
+            }
+        },
+        {
+            "provider": "bitbucket",
+            "id": "12",
+            "error": {
+                "kind": "out_of_scope",
+                "message": "[12] is not a valid webhook id."
+            }
+        }
+    ],
+    "scopes": [
+        {
+            "repositoryIds": [],
+            "repositories": [],
+            "permissions": [],
+            "installationWide": false,
+            "payload": "[]",
+            "digest": "0b9e24d5c285e617791882315b6d80706ae9b1eb89078881629b9a770e0c67bb",
+            "isEmpty": true
+        },
+        {
+            "repositoryIds": [
+                "10",
+                "2"
+            ],
+            "repositories": [
+                "acme/web",
+                "zeta",
+                "a/b/c"
+            ],
+            "permissions": {
+                "contents": "read",
+                "actions": "write"
+            },
+            "installationWide": false,
+            "payload": "{\"repository_ids\":[10,2],\"repositories\":[\"web\",\"zeta\",\"c\"],\"permissions\":{\"contents\":\"read\",\"actions\":\"write\"}}",
+            "digest": "b5fb4dea8d5bb6ee611d4dd3a5fe73c6982c342f2288095f8ef7ae5f4129a948",
+            "isEmpty": false
+        },
+        {
+            "repositoryIds": [],
+            "repositories": [
+                "acme/ü-repo"
+            ],
+            "permissions": {
+                "pull_requests": "write",
+                "contents": "write",
+                "metadata": "read"
+            },
+            "installationWide": false,
+            "payload": "{\"repositories\":[\"\\u00fc-repo\"],\"permissions\":{\"pull_requests\":\"write\",\"contents\":\"write\",\"metadata\":\"read\"}}",
+            "digest": "15cb75b90fc34ce0ae4a23e5caa94199818081b7dac3dce3efa7a437172bd9eb",
+            "isEmpty": false
+        },
+        {
+            "repositoryIds": [],
+            "repositories": [],
+            "permissions": {
+                "metadata": "read"
+            },
+            "installationWide": true,
+            "payload": "{\"permissions\":{\"metadata\":\"read\"}}",
+            "digest": "864b9cb309b782e08daafb0067a4eeaa2df99ecfc44eb265d3873aa4a38b7233",
+            "isEmpty": false
+        },
+        {
+            "repositoryIds": [],
+            "repositories": [],
+            "permissions": {
+                "administration": "write"
+            },
+            "installationWide": true,
+            "payload": "{\"permissions\":{\"administration\":\"write\"}}",
+            "digest": "890844542f46ec927c84aed9c2c6ffa9d15e691f53cbe476d869064b22e978cc",
+            "isEmpty": false
+        },
+        {
+            "repositoryIds": [],
+            "repositories": [],
+            "permissions": {
+                "metadata": "read"
+            },
+            "installationWide": false,
+            "payload": "{\"permissions\":{\"metadata\":\"read\"}}",
+            "digest": "6f751dcd70e40e2a97fe064019c0be43d67e9631200ef5e02d80eae5f2844d05",
+            "isEmpty": true
+        }
+    ],
+    "keys": {
+        "conditional": "git:cache:github:0598f312c5ccde09c071d955ec86da5f547e44ffdadc74b71a4506151243c906:4c5dc9b7708905f77f5e5d16316b5dfb425e68cb326dcd55a860e90a7707031e",
+        "conditional_anonymous": "git:cache:github:713c8da1a2f1710f68bb370a167d5f502b5706775fa4bbfeed5b7b34079a4897:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "rate_limit_statuses": [
+        {
+            "headers": {
+                "X-RateLimit-Limit": "5000",
+                "X-RateLimit-Remaining": "4999",
+                "X-RateLimit-Used": "1",
+                "X-RateLimit-Reset": "1717243200"
+            },
+            "status": {
+                "limit": 5000,
+                "remaining": 4999,
+                "used": 1,
+                "resetAt": "2024-06-01T12:00:00+00:00"
+            }
+        },
+        {
+            "headers": {
+                "RateLimit-Limit": "60",
+                "RateLimit-Remaining": "10"
+            },
+            "status": {
+                "limit": 5000,
+                "remaining": 4999,
+                "used": 1,
+                "resetAt": "2024-06-01T12:00:00+00:00"
+            }
+        },
+        {
+            "headers": {
+                "X-RateLimit-Remaining": "3"
+            },
+            "status": {
+                "limit": 5000,
+                "remaining": 4999,
+                "used": 1,
+                "resetAt": "2024-06-01T12:00:00+00:00"
+            }
+        },
+        {
+            "headers": {
+                "RateLimit-Limit": "10",
+                "RateLimit-Remaining": "20",
+                "RateLimit-Reset": "soon"
+            },
+            "status": {
+                "limit": 5000,
+                "remaining": 4999,
+                "used": 1,
+                "resetAt": "2024-06-01T12:00:00+00:00"
+            }
+        },
+        {
+            "headers": {
+                "Retry-After": "5"
+            },
+            "status": {
+                "limit": 5000,
+                "remaining": 4999,
+                "used": 1,
+                "resetAt": "2024-06-01T12:00:00+00:00"
+            }
+        }
+    ],
+    "providers": {
+        "github": {
+            "label": "GitHub",
+            "apiBaseUrl": "https://api.github.com",
+            "features": [
+                "repositories",
+                "repository",
+                "commits",
+                "commit",
+                "branches",
+                "branch",
+                "pull_requests",
+                "pull_request",
+                "issues",
+                "issue",
+                "tags",
+                "releases",
+                "release",
+                "contents",
+                "compare",
+                "contributors",
+                "languages",
+                "search_repositories",
+                "create_repository",
+                "generate_from_template",
+                "create_branch",
+                "create_file",
+                "update_file",
+                "create_pull_request",
+                "close_pull_request",
+                "approve_pull_request",
+                "review_pull_request",
+                "pull_request_reviews",
+                "merge_pull_request",
+                "create_comment",
+                "create_release",
+                "create_tag",
+                "create_webhook",
+                "delete_webhook",
+                "list_webhooks",
+                "installation",
+                "installations",
+                "installation_repositories",
+                "activity",
+                "dispatch_workflow",
+                "workflow_runs",
+                "workflow_run",
+                "workflow_jobs",
+                "cancel_workflow_run"
+            ],
+            "authenticationMethods": [
+                "Token",
+                "GithubAppToken",
+                "GithubApp",
+                "OauthToken"
+            ],
+            "capabilities": {
+                "repositories": true,
+                "repository": true,
+                "commits": true,
+                "commit": true,
+                "branches": true,
+                "branch": true,
+                "pull_requests": true,
+                "pull_request": true,
+                "issues": true,
+                "issue": true,
+                "tags": true,
+                "releases": true,
+                "release": true,
+                "contents": true,
+                "compare": true,
+                "contributors": true,
+                "languages": true,
+                "search_repositories": true,
+                "create_repository": true,
+                "generate_from_template": true,
+                "create_branch": true,
+                "create_file": true,
+                "update_file": true,
+                "create_pull_request": true,
+                "close_pull_request": true,
+                "approve_pull_request": true,
+                "review_pull_request": true,
+                "pull_request_reviews": true,
+                "merge_pull_request": true,
+                "create_comment": true,
+                "create_release": true,
+                "create_tag": true,
+                "create_webhook": true,
+                "delete_webhook": true,
+                "list_webhooks": true,
+                "installation": true,
+                "installations": true,
+                "installation_repositories": true,
+                "activity": true,
+                "dispatch_workflow": true,
+                "workflow_runs": true,
+                "workflow_run": true,
+                "workflow_jobs": true,
+                "cancel_workflow_run": true
+            }
+        },
+        "gitlab": {
+            "label": "GitLab",
+            "apiBaseUrl": "https://gitlab.com",
+            "features": [
+                "repositories",
+                "repository",
+                "commits",
+                "commit",
+                "branches",
+                "branch",
+                "pull_requests",
+                "pull_request",
+                "issues",
+                "issue",
+                "tags",
+                "releases",
+                "release",
+                "contents",
+                "compare",
+                "contributors",
+                "languages",
+                "search_repositories",
+                "create_repository",
+                "create_branch",
+                "create_file",
+                "update_file",
+                "create_pull_request",
+                "create_comment",
+                "create_release",
+                "create_tag",
+                "create_webhook",
+                "delete_webhook",
+                "list_webhooks"
+            ],
+            "authenticationMethods": [
+                "Token",
+                "OauthToken"
+            ],
+            "capabilities": {
+                "repositories": true,
+                "repository": true,
+                "commits": true,
+                "commit": true,
+                "branches": true,
+                "branch": true,
+                "pull_requests": true,
+                "pull_request": true,
+                "issues": true,
+                "issue": true,
+                "tags": true,
+                "releases": true,
+                "release": true,
+                "contents": true,
+                "compare": true,
+                "contributors": true,
+                "languages": true,
+                "search_repositories": true,
+                "create_repository": true,
+                "generate_from_template": false,
+                "create_branch": true,
+                "create_file": true,
+                "update_file": true,
+                "create_pull_request": true,
+                "close_pull_request": false,
+                "approve_pull_request": false,
+                "review_pull_request": false,
+                "pull_request_reviews": false,
+                "merge_pull_request": false,
+                "create_comment": true,
+                "create_release": true,
+                "create_tag": true,
+                "create_webhook": true,
+                "delete_webhook": true,
+                "list_webhooks": true,
+                "installation": false,
+                "installations": false,
+                "installation_repositories": false,
+                "activity": false,
+                "dispatch_workflow": false,
+                "workflow_runs": false,
+                "workflow_run": false,
+                "workflow_jobs": false,
+                "cancel_workflow_run": false
+            }
+        },
+        "bitbucket": {
+            "label": "Bitbucket",
+            "apiBaseUrl": "https://api.bitbucket.org",
+            "features": [
+                "repositories",
+                "repository",
+                "commits",
+                "commit",
+                "branches",
+                "branch",
+                "pull_requests",
+                "pull_request",
+                "create_repository",
+                "create_pull_request",
+                "create_comment",
+                "create_webhook",
+                "delete_webhook",
+                "list_webhooks"
+            ],
+            "authenticationMethods": [
+                "Token"
+            ],
+            "capabilities": {
+                "repositories": true,
+                "repository": true,
+                "commits": true,
+                "commit": true,
+                "branches": true,
+                "branch": true,
+                "pull_requests": true,
+                "pull_request": true,
+                "issues": false,
+                "issue": false,
+                "tags": false,
+                "releases": false,
+                "release": false,
+                "contents": false,
+                "compare": false,
+                "contributors": false,
+                "languages": false,
+                "search_repositories": false,
+                "create_repository": true,
+                "generate_from_template": false,
+                "create_branch": false,
+                "create_file": false,
+                "update_file": false,
+                "create_pull_request": true,
+                "close_pull_request": false,
+                "approve_pull_request": false,
+                "review_pull_request": false,
+                "pull_request_reviews": false,
+                "merge_pull_request": false,
+                "create_comment": true,
+                "create_release": false,
+                "create_tag": false,
+                "create_webhook": true,
+                "delete_webhook": true,
+                "list_webhooks": true,
+                "installation": false,
+                "installations": false,
+                "installation_repositories": false,
+                "activity": false,
+                "dispatch_workflow": false,
+                "workflow_runs": false,
+                "workflow_run": false,
+                "workflow_jobs": false,
+                "cancel_workflow_run": false
+            }
+        }
+    },
+    "feature_descriptions": {
+        "repositories": "List of all repositories accessible by credentials.",
+        "repository": "Get details of specific repository by name, accessible by credentials.",
+        "commits": "List of all branch commits accessible by credentials.",
+        "commit": "Get details of specific commit by sha hash, accessible by credentials.",
+        "branches": "List of all repository branches.",
+        "branch": "Get the head commit of one branch, by its exact name.",
+        "pull_requests": "List pull/merge requests for a repository.",
+        "pull_request": "Get a single pull/merge request by number.",
+        "issues": "List issues for a repository.",
+        "issue": "Get a single issue by number.",
+        "tags": "List tags for a repository.",
+        "releases": "List releases for a repository.",
+        "release": "Get a single release by tag or id.",
+        "contents": "Fetch the decoded contents of a file.",
+        "compare": "Compare two refs and list changed files.",
+        "contributors": "List contributors for a repository.",
+        "languages": "List the languages used in a repository.",
+        "search_repositories": "Search repositories by query.",
+        "create_repository": "Create a new repository.",
+        "generate_from_template": "Create a new repository from a template repository, with its initial commit already in place.",
+        "create_branch": "Create a branch from a base ref.",
+        "create_file": "Create a new file in a repository.",
+        "update_file": "Update an existing file in a repository.",
+        "create_pull_request": "Open a new pull/merge request.",
+        "close_pull_request": "Close a pull/merge request without merging it.",
+        "approve_pull_request": "Approve a pull/merge request as the authenticated account.",
+        "review_pull_request": "Publish a review on a pull/merge request, with inline comments.",
+        "pull_request_reviews": "Read the reviews left on a pull/merge request, with their inline comments.",
+        "merge_pull_request": "Merge a pull/merge request.",
+        "create_comment": "Add a comment to a pull request, merge request, or issue.",
+        "create_release": "Create a new release.",
+        "create_tag": "Create a new tag.",
+        "create_webhook": "Register a repository webhook.",
+        "delete_webhook": "Remove a repository webhook.",
+        "list_webhooks": "List the webhooks registered on a repository.",
+        "installation": "Get a single app installation (authenticated as the app itself).",
+        "installations": "List every account this app is installed on (authenticated as the app itself).",
+        "installation_repositories": "List the repositories one installation can reach.",
+        "activity": "List the pushes, force pushes, branch creations and deletions, and merges on a repository, newest first.",
+        "dispatch_workflow": "Start a CI workflow on a ref, with inputs.",
+        "workflow_runs": "List the CI workflow runs of a repository or of one workflow, newest first.",
+        "workflow_run": "Get a single CI workflow run by id.",
+        "workflow_jobs": "List the jobs (and their steps) of a CI workflow run.",
+        "cancel_workflow_run": "Cancel a CI workflow run."
+    },
+    "jwt": {
+        "header": "{\"typ\":\"JWT\",\"alg\":\"RS256\"}",
+        "claimOrder": [
+            "iat",
+            "exp",
+            "iss"
+        ],
+        "iatOffset": -60,
+        "expOffset": 540,
+        "iss": "11"
+    },
+    "credentials": [
+        {
+            "appId": "11",
+            "privateKey": "••••",
+            "apiBaseUrl": null
+        },
+        {
+            "appId": "11",
+            "installationId": "22",
+            "privateKey": "••••",
+            "apiBaseUrl": null,
+            "scope": "864b9cb309b782e08daafb0067a4eeaa2df99ecfc44eb265d3873aa4a38b7233"
+        },
+        {
+            "clientId": "c",
+            "accessToken": "••••",
+            "refreshToken": "••••",
+            "clientSecret": "••••",
+            "expiresAt": "2030-01-01T00:00:00+00:00"
+        },
+        {
+            "login": "me",
+            "password": "••••"
+        },
+        {
+            "credentials": "••••"
+        }
+    ]
+}
