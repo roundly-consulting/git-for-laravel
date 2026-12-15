@@ -13,6 +13,9 @@ All notable changes to `git-for-laravel` are documented in this file. The format
   forge's refresh no longer posts its client secret and refresh token to gitlab.com or
   github.com. The shipped public default in a published config counts as unset; an explicit
   `{P}_OAUTH_TOKEN_URL` still wins.
+- The bearer token is now read as each attempt goes out, after any rate-limit wait or retry
+  backoff (pooled batch requests too), so a cached installation or OAuth token that expires
+  meanwhile is renewed instead of coming back as a `401` "reconnect required".
 
 ## 2.0.0 - 2026-11-07
 

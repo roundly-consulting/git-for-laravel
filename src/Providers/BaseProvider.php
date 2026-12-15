@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\LazyCollection;
 use InvalidArgumentException;
+use Psr\Http\Message\RequestInterface;
 use RoundlyConsulting\Crypto\Hash\Digest;
 use RoundlyConsulting\Git\Batch\Batch;
 use RoundlyConsulting\Git\Batch\BatchError;
@@ -951,16 +952,23 @@ abstract class BaseProvider implements ListsWebhookEvents, Provider
      * `Authorization: Bearer`, which GitHub answers as a bad credential (`401`) instead of
      * serving the public repository an anonymous caller asked for. All three forges take
      * their tokens as `Bearer`, so the header is the whole of the difference.
+     *
+     * The token is read as each attempt goes out, not when the request is built: a cached
+     * installation or OAuth token is good until 60 s before it expires, and a call can wait
+     * longer than that for the rate limiter or between retries. Read up front, it would go
+     * out expired and come back as a `401` "reconnect required".
      */
     protected function applyAuthentication(PendingRequest $request): PendingRequest
     {
-        $credential = $this->authentication;
+        return $request->withRequestMiddleware(function (RequestInterface $request): RequestInterface {
+            $credential = $this->authentication;
 
-        $token = $credential instanceof RefreshableCredentials
-            ? $credential->accessToken()
-            : $this->tokenValue();
+            $token = $credential instanceof RefreshableCredentials
+                ? $credential->accessToken()
+                : $this->tokenValue();
 
-        return $token === '' ? $request : $request->withToken($token);
+            return $token === '' ? $request : $request->withHeader('Authorization', 'Bearer '.$token);
+        });
     }
 
     /**
