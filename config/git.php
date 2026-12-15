@@ -66,11 +66,12 @@ return [
                 ],
             ],
 
-            // OAuth credentials (self-refreshing access tokens).
+            // OAuth credentials (self-refreshing access tokens). Unset `token_url`: on the
+            // forge's own web host, derived from `url` (`{web}/login/oauth/access_token`).
             'oauth' => [
                 'client_id' => env('GITHUB_OAUTH_CLIENT_ID'),
                 'client_secret' => env('GITHUB_OAUTH_CLIENT_SECRET'),
-                'token_url' => env('GITHUB_OAUTH_TOKEN_URL', 'https://github.com/login/oauth/access_token'),
+                'token_url' => env('GITHUB_OAUTH_TOKEN_URL'),
             ],
         ],
 
@@ -98,11 +99,12 @@ return [
                 ],
             ],
 
-            // OAuth credentials (self-refreshing access tokens).
+            // OAuth credentials (self-refreshing access tokens). Unset `token_url`: on the
+            // forge's own web host, derived from `url` (`{web}/oauth/token`).
             'oauth' => [
                 'client_id' => env('GITLAB_OAUTH_CLIENT_ID'),
                 'client_secret' => env('GITLAB_OAUTH_CLIENT_SECRET'),
-                'token_url' => env('GITLAB_OAUTH_TOKEN_URL', 'https://gitlab.com/oauth/token'),
+                'token_url' => env('GITLAB_OAUTH_TOKEN_URL'),
             ],
         ],
 

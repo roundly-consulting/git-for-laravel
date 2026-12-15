@@ -106,6 +106,29 @@ final class Settings
         return is_string($value) && ! self::isUnset($value) ? $value : null;
     }
 
+    /**
+     * The forge's WEB host of an API URL — where clone URLs, app pages and the OAuth token
+     * endpoint live.
+     *
+     * Two shapes exist: an API on its own `api.` host (`api.github.com`, `api.acme.ghe.com`,
+     * `api.bitbucket.org`), and GitHub Enterprise Server's API under `/api/v3` on the web
+     * host itself. Only a LEADING `api.` label is dropped — `git.api.acme.io` is a host
+     * name, not an API prefix — and only a trailing `/api/v3` path.
+     */
+    public static function webUrl(string $api): string
+    {
+        $parts = parse_url($api);
+
+        if (! is_array($parts) || ! isset($parts['host'])) {
+            return $api;
+        }
+
+        $host = str_starts_with($parts['host'], 'api.') ? substr($parts['host'], 4) : $parts['host'];
+        $path = preg_replace('#/api/v3$#', '', rtrim($parts['path'] ?? '', '/')) ?? '';
+
+        return ($parts['scheme'] ?? 'https').'://'.$host.(isset($parts['port']) ? ':'.$parts['port'] : '').$path;
+    }
+
     /** Not set: null, or a blank string (`''` or whitespace — a host's `KEY=`). */
     public static function isUnset(mixed $value): bool
     {

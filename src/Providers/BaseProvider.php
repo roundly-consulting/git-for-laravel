@@ -725,17 +725,7 @@ abstract class BaseProvider implements ListsWebhookEvents, Provider
      */
     protected function webUrl(): string
     {
-        $api = $this->apiUrl();
-        $parts = parse_url($api);
-
-        if (! is_array($parts) || ! isset($parts['host'])) {
-            return $api;
-        }
-
-        $host = str_starts_with($parts['host'], 'api.') ? substr($parts['host'], 4) : $parts['host'];
-        $path = preg_replace('#/api/v3$#', '', rtrim($parts['path'] ?? '', '/')) ?? '';
-
-        return ($parts['scheme'] ?? 'https').'://'.$host.(isset($parts['port']) ? ':'.$parts['port'] : '').$path;
+        return Settings::webUrl($this->apiUrl());
     }
 
     /** Whether the API URL is a GitHub Enterprise Server one (`…/api/v3`). */

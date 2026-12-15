@@ -6,6 +6,14 @@ All notable changes to `git-for-laravel` are documented in this file. The format
 
 ## Unreleased
 
+### Fixed
+
+- The OAuth token endpoint now defaults to the configured forge's own web host (GitLab
+  `{web}/oauth/token`, GitHub Enterprise `{web}/login/oauth/access_token`), so a self-hosted
+  forge's refresh no longer posts its client secret and refresh token to gitlab.com or
+  github.com. The shipped public default in a published config counts as unset; an explicit
+  `{P}_OAUTH_TOKEN_URL` still wins.
+
 ## 2.0.0 - 2026-11-07
 
 ### Changed

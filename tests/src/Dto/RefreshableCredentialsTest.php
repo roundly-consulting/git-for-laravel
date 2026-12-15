@@ -77,7 +77,38 @@ it('refuses to build an oauth token when the provider ships no oauth client', fu
 
     expect(fn () => OauthToken::forProvider(ProviderName::Github, 'A', 'R'))
         ->toThrow(InvalidCredentialsException::class, "has no OAuth {$missing} configured");
-})->with(['client_id', 'client_secret', 'token_url']);
+})->with(['client_id', 'client_secret']);
+
+/**
+ * A self-hosted forge's refresh must go to that forge: the shipped defaults name the public
+ * hosts, and posting a GitLab instance's client secret and refresh token to gitlab.com leaks
+ * both. With no token URL of its own (or the shipped public default, as a published config
+ * still carries it), the endpoint sits on the configured forge's web host.
+ */
+it('derives the oauth token url from a self-hosted forge', function (ProviderName $provider, string $api, ?string $configured, string $expected) {
+    $key = $provider->key();
+    config()->set("git.providers.{$key}.url", $api);
+    config()->set("git.providers.{$key}.oauth", [
+        'client_id' => 'id', 'client_secret' => 'secret', 'token_url' => $configured,
+    ]);
+
+    expect(OauthToken::forProvider($provider, 'A', 'R')->tokenUrl)->toBe($expected);
+})->with([
+    'gitlab, no token url' => [ProviderName::Gitlab, 'https://git.acme.test', null, 'https://git.acme.test/oauth/token'],
+    'gitlab, the published default' => [ProviderName::Gitlab, 'https://git.acme.test/', 'https://gitlab.com/oauth/token', 'https://git.acme.test/oauth/token'],
+    'enterprise server' => [ProviderName::Github, 'https://ghe.acme.test/api/v3', null, 'https://ghe.acme.test/login/oauth/access_token'],
+    'enterprise server, the published default' => [ProviderName::Github, 'https://ghe.acme.test/api/v3', 'https://github.com/login/oauth/access_token', 'https://ghe.acme.test/login/oauth/access_token'],
+    'public github' => [ProviderName::Github, 'https://api.github.com', null, 'https://github.com/login/oauth/access_token'],
+    'public gitlab' => [ProviderName::Gitlab, 'https://gitlab.com', null, 'https://gitlab.com/oauth/token'],
+    'an explicit endpoint wins' => [ProviderName::Gitlab, 'https://git.acme.test', 'https://sso.acme.test/token', 'https://sso.acme.test/token'],
+]);
+
+it('still refuses a provider with no token url and no default', function () {
+    config()->set('git.providers.bitbucket.oauth', ['client_id' => 'id', 'client_secret' => 'secret', 'token_url' => null]);
+
+    expect(fn () => OauthToken::forProvider(ProviderName::Bitbucket, 'A', 'R'))
+        ->toThrow(InvalidCredentialsException::class, 'has no OAuth token_url configured');
+});
 
 it('refuses to build an oauth token for a provider with no oauth block at all', function () {
     // Bitbucket ships no `oauth` section — the failure must name the key to set, not
