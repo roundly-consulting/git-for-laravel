@@ -97,6 +97,12 @@ use RuntimeException;
  */
 final class ProviderFake implements ListsWebhookEvents, Provider
 {
+    /** The sha a fake tag points at when nothing seeded tells it the ref's commit. */
+    private const FAKE_SHA = '0000000000000000000000000000000000000fa4';
+
+    /** A fake Bitbucket webhook id: Bitbucket's `{uuid}` shape. */
+    private const FAKE_BITBUCKET_WEBHOOK_ID = '{00000000-0000-4000-8000-000000000fa4}';
+
     use ProvidesHandles;
 
     /** Shared by every per-call copy of this driver ({@see fresh()}). */
@@ -1360,7 +1366,7 @@ final class ProviderFake implements ListsWebhookEvents, Provider
         return new Tag(
             provider: $this->name,
             name: $data->name,
-            sha: $data->ref,
+            sha: $this->tagSha($data->ref),
             url: null,
         );
     }
@@ -1467,7 +1473,8 @@ final class ProviderFake implements ListsWebhookEvents, Provider
 
         return $seeded ?? new Webhook(
             provider: $this->name,
-            id: 'fake',
+            // An id of the forge's shape, so `Webhooks::delete()` takes it as it takes the drivers'.
+            id: $this->name === ProviderName::Bitbucket ? self::FAKE_BITBUCKET_WEBHOOK_ID : '1',
             url: $data->url,
             events: $data->events,
             active: $data->active,
@@ -1489,6 +1496,7 @@ final class ProviderFake implements ListsWebhookEvents, Provider
     public function deleteWebhook(string $path, string $id): void
     {
         $this->ensureSupported(Feature::DeleteWebhook);
+        PathGuard::webhookId($this->name, $id);
         $this->guardAuthenticated();
 
         $this->record('deleteWebhook', [$path, $id]);
@@ -1506,6 +1514,28 @@ final class ProviderFake implements ListsWebhookEvents, Provider
         $hooks = $this->seeds->values['webhooks'] ?? [];
 
         return $hooks;
+    }
+
+    /**
+     * The commit a new tag points at, as the drivers answer it: a full-sha ref as it is,
+     * else the seeded head of that branch, the seeded commit, or a stand-in sha.
+     */
+    private function tagSha(string $ref): string
+    {
+        if (preg_match('/^[0-9a-f]{40}$/i', $ref) === 1) {
+            return $ref;
+        }
+
+        /** @var array<string, Branch> $branches */
+        $branches = $this->seeds->values['branch'] ?? [];
+
+        if (isset($branches[$ref])) {
+            return $branches[$ref]->sha;
+        }
+
+        $commit = $this->seeds->values['commit'] ?? null;
+
+        return $commit instanceof Commit ? $commit->sha : self::FAKE_SHA;
     }
 
     /** What the real driver throws for a call that needs a credential and has none. */

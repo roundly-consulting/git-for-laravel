@@ -16,6 +16,10 @@ All notable changes to `git-for-laravel` are documented in this file. The format
 - The bearer token is now read as each attempt goes out, after any rate-limit wait or retry
   backoff (pooled batch requests too), so a cached installation or OAuth token that expires
   meanwhile is renewed instead of coming back as a `401` "reconnect required".
+- The fake now answers in the drivers' shapes: a created webhook's id is one
+  `Webhooks::delete()` takes (`1`, Bitbucket's `{uuid}`), `deleteWebhook()` refuses an id the
+  drivers refuse, and `createTag()` answers a commit sha (a full-sha ref, the seeded branch head,
+  the seeded commit, or a stand-in) instead of the ref's name.
 
 ## 2.0.0 - 2026-11-07
 
