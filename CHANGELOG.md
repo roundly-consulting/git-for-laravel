@@ -6,6 +6,8 @@ All notable changes to `git-for-laravel` are documented in this file. The format
 
 ## Unreleased
 
+## 2.0.1 - 2026-12-16
+
 ### Fixed
 
 - The OAuth token endpoint now defaults to the configured forge's own web host (GitLab
@@ -20,6 +22,11 @@ All notable changes to `git-for-laravel` are documented in this file. The format
   `Webhooks::delete()` takes (`1`, Bitbucket's `{uuid}`), `deleteWebhook()` refuses an id the
   drivers refuse, and `createTag()` answers a commit sha (a full-sha ref, the seeded branch head,
   the seeded commit, or a stand-in) instead of the ref's name.
+- A clone URL built from `Password` credentials now carries the password instead of the stored
+  `{login, password}` JSON, so the clone authenticates.
+- GitHub file content that comes back missing or not valid base64 throws an
+  `UnexpectedValueException` instead of reading as an empty file, which a caller writing it
+  back with the real sha would have emptied.
 
 ## 2.0.0 - 2026-11-07
 
